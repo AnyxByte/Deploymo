@@ -46,13 +46,13 @@ export const values = [
 export const milestones = [
   {
     stat: "270+",
-    title: "Zomato",
-    text: "Staff deployed across partner restaurants in a single day during the festival rush.",
+    title: "Tata Mumbai Marathon 2026",
+    text: "Volunteers deployed in a single day for one of India's biggest sporting events.",
   },
   {
     stat: "200+",
-    title: "Tata Mumbai Marathon",
-    text: "Route and desk volunteers for one of India's biggest running events.",
+    title: "Zomato",
+    text: "Staff deployed in one day across sweet shops in Mumbai during the festive season rush.",
   },
   {
     stat: "10 min",

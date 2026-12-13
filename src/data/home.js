@@ -6,8 +6,8 @@ import { site } from "@/data/site";
 export const heroStats = [
   { value: "500+", label: "staff deployable in a single day", highlight: true },
   { value: "30 min", label: "guaranteed urgent deployment" },
-  { value: "270+", label: "staff in one day for Zomato" },
-  { value: "200+", label: "at the Tata Mumbai Marathon" },
+  { value: "270+", label: "volunteers in one day at the Tata Mumbai Marathon" },
+  { value: "200+", label: "staff in one day for Zomato" },
   { value: `${site.yearsExperience} yrs`, label: "in event staffing" },
 ];
 
@@ -21,7 +21,7 @@ export const why = [
   {
     icon: "team",
     title: "500 staff in a single day",
-    text: "Our own direct network, with no vendor chain in between. That's how we put 270+ people on the ground for Zomato in one day.",
+    text: "Our own direct network, with no vendor chain in between. That's how we put 270+ volunteers on the ground at the Tata Mumbai Marathon in a single day.",
   },
   {
     icon: "clock",
@@ -51,39 +51,44 @@ export const why = [
 ];
 
 export const urgentSteps = [
-  { time: "0 min", strong: "Call or WhatsApp", rest: "with the role, headcount and venue" },
-  { time: "5 min", strong: "Approve the staff", rest: "we shortlist from our nearest pool" },
-  { time: "30 min", strong: "Staff briefed", rest: "and ready to work", dark: true },
+  {
+    time: "0 min",
+    strong: "Call or WhatsApp",
+    rest: "with the role, headcount and venue",
+  },
+  {
+    time: "5 min",
+    strong: "Approve the staff",
+    rest: "we shortlist from our nearest pool",
+  },
+  {
+    time: "30 min",
+    strong: "Staff briefed",
+    rest: "and ready to work",
+    dark: true,
+  },
 ];
 
 export const processSteps = [
-  { n: "01", title: "Share your requirement", text: "Roles, headcount, dates and venue, by form, call or WhatsApp." },
-  { n: "02", title: "Confirm your team", text: "We confirm roles, headcount, timings and venue, and lock in your deployment." },
-  { n: "03", title: "Briefing on Google Meet", text: "We brief the team on your brand, product and dos and don'ts, with you on the call." },
-  { n: "04", title: "Deployed and supervised", text: "Groomed staff arrive on time, with a supervisor and daily reporting." },
-];
-
-export const caseStudies = [
   {
-    stat: "270+",
-    title: "Zomato · festival manpower",
-    text: "Extra staff for partner restaurants during the festival rush, all deployed in a single day.",
-    image: null,
-    imageAlt: "Deploymo staff deployed for Zomato during the festival rush in Mumbai",
+    n: "01",
+    title: "Share your requirement",
+    text: "Roles, headcount, dates and venue, by form, call or WhatsApp.",
   },
   {
-    stat: "200+",
-    title: "Tata Mumbai Marathon · volunteers",
-    text: "Route and desk volunteers for one of India's biggest running events.",
-    image: null,
-    imageAlt: "Deploymo volunteers at the Tata Mumbai Marathon",
+    n: "02",
+    title: "Confirm your team",
+    text: "We confirm roles, headcount, timings and venue, and lock in your deployment.",
   },
   {
-    stat: "[No.]",
-    title: "[Client] · [expo / brand activation]",
-    text: "[One line on what was delivered and the result.]",
-    image: null,
-    imageAlt: "",
+    n: "03",
+    title: "Briefing on Google Meet",
+    text: "We brief the team on your brand, product and dos and don'ts, with you on the call.",
+  },
+  {
+    n: "04",
+    title: "Deployed and supervised",
+    text: "Groomed staff arrive on time, with a supervisor and daily reporting.",
   },
 ];
 

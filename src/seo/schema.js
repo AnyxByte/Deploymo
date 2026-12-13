@@ -169,3 +169,30 @@ export function aboutPageSchema({ path = "/about", name, description }) {
     mainEntity: { "@id": `${site.url}/#business` },
   };
 }
+
+export function collectionPageSchema({ path, name, description, items = [] }) {
+  return {
+    "@type": "CollectionPage",
+    "@id": `${site.url}${path}#webpage`,
+    url: `${site.url}${path}`,
+    name,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#business` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: item.name,
+          description: item.description,
+          ...(item.image ? { image: `${site.url}${item.image}` } : {}),
+          creator: { "@id": `${site.url}/#business` },
+        },
+      })),
+    },
+  };
+}

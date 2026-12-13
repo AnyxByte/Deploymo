@@ -1,9 +1,7 @@
 import { site } from "@/data/site";
 import { keywords } from "@/seo/keywords";
 
-// Only list URLs that exist. When you publish a page, add its URL to LIVE so
-// it appears in the sitemap. Listing URLs that return 404 wastes crawl budget.
-const LIVE = new Set(["/", "/contact", "/about"]);
+const LIVE = new Set(["/", "/contact", "/about", "/our-work"]);
 
 export default function sitemap() {
   const now = new Date();
@@ -11,6 +9,7 @@ export default function sitemap() {
     { url: "/", priority: 1.0, changeFrequency: "weekly" },
     { url: "/contact", priority: 0.8, changeFrequency: "yearly" },
     { url: "/about", priority: 0.7, changeFrequency: "yearly" },
+    { url: "/our-work", priority: 0.8, changeFrequency: "monthly" },
     ...keywords.services.map((s) => ({
       url: s.url,
       priority: 0.9,
