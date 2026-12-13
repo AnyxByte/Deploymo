@@ -1,0 +1,23 @@
+{
+  "name": "deploymo-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deploymo — event staffing agency in Mumbai. SEO-first Next.js website styled with Tailwind CSS.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5"
+  }
+}

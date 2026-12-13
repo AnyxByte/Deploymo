@@ -1,0 +1,49 @@
+// FAQs are shown on the page AND output as FAQPage schema, so the text here
+// is exactly what Google reads. Answers containing [placeholders] are left
+// out of the schema automatically until they're filled in.
+
+export const homeFaqs = [
+  {
+    q: "How fast can you deploy event staff in Mumbai?",
+    a: "For planned events we confirm your team the same day. For urgent requirements we guarantee staff on-site within 30 minutes of approval, anywhere in Mumbai, Navi Mumbai and Thane.",
+  },
+  {
+    q: "How many staff can you provide for one event?",
+    a: "More than 500 staff in a single day from our direct network. We've deployed 270+ staff in one day for Zomato and 200+ volunteers at the Tata Mumbai Marathon.",
+  },
+  {
+    q: "Can you provide staff for multi-day campaigns?",
+    a: "Yes. We staff single-day events as well as campaigns that run for several days or weeks, such as 10 to 20 day mall activations.",
+  },
+  {
+    q: "Do you provide staff who speak foreign languages?",
+    a: "Yes. For international visitors at expos we provide multilingual staff, including Mandarin speakers, who can talk to visitors and interpret for your team.",
+  },
+  {
+    q: "What are event staff charges per day in Mumbai?",
+    a: "Rates depend on role, hours and headcount. Brand promoters start at [₹ X] per day and hostesses at [₹ X] per day. Share your brief for an exact quote.",
+  },
+  {
+    q: "Are your staff briefed about our brand?",
+    a: "Always. Before deployment we run a Google Meet briefing on your brand, product, pitch and dos and don'ts, with you on the call.",
+  },
+];
+
+export const contactFaqs = [
+  {
+    q: "How do I book event staff urgently in Mumbai?",
+    a: "Call or WhatsApp us with the role, headcount and venue. For urgent requirements we guarantee staff on-site within 30 minutes of your approval, anywhere in Mumbai, Navi Mumbai and Thane.",
+  },
+  {
+    q: "What details should I share to get a quote?",
+    a: "The roles you need, how many staff, event dates and timings, the venue, any dress code and the languages your staff should speak. The more detail you share, the more accurate the quote.",
+  },
+  {
+    q: "Which areas do you provide event staff in?",
+    a: "We deploy event staff across Mumbai, Navi Mumbai and Thane, from BKC, Andheri and Lower Parel to Vashi, Nerul and Thane West.",
+  },
+  {
+    q: "I want to work as event staff. How do I join Deploymo?",
+    a: "Send us a WhatsApp message with your name, area, the languages you speak and your event experience, and our team will get in touch.",
+  },
+];

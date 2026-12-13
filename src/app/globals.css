@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Brand design tokens → Tailwind utilities (bg-ink, text-accent, font-display …) */
+@theme {
+  --color-ink: #0b0f19;
+  --color-ink-2: #151b27;
+  --color-ink-3: #1f2633;
+  --color-line-dark: #2a3242;
+  --color-grey: #f4f5f7;
+  --color-line: #e5e7eb;
+  --color-muted: #4b5563;
+  --color-muted-light: #cbd2dd;
+  --color-muted-lighter: #9aa4b2;
+  --color-accent: #c2410c;
+  --color-accent-dark: #9a3412;
+  --color-accent-soft: #fb923c;
+  --color-accent-pale: #fdba74;
+  --color-accent-bg: #fff4ec;
+  --color-accent-line: #fed7aa;
+  --color-wa: #15803d;
+  --color-wa-dark: #166534;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+
+  /* Client logo strip: animate-marquee */
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+  /* Hide the default ▶ marker on <details> (menu + FAQs) */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
