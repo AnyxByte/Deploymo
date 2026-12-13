@@ -1,7 +1,3 @@
-// FAQs are shown on the page AND output as FAQPage schema, so the text here
-// is exactly what Google reads. Answers containing [placeholders] are left
-// out of the schema automatically until they're filled in.
-
 export const homeFaqs = [
   {
     q: "How fast can you deploy event staff in Mumbai?",
@@ -45,5 +41,24 @@ export const contactFaqs = [
   {
     q: "I want to work as event staff. How do I join Deploymo?",
     a: "Send us a WhatsApp message with your name, area, the languages you speak and your event experience, and our team will get in touch.",
+  },
+];
+
+export const aboutFaqs = [
+  {
+    q: "What does Deploymo do?",
+    a: "Deploymo is an event staffing and promotional manpower agency in Mumbai. We provide temporary staff such as brand promoters, hostesses, anchors, volunteers, multilingual staff and bouncers for events, expos, brand activations and weddings.",
+  },
+  {
+    q: "Where is Deploymo based?",
+    a: "Our operational office is at Rustomjee Elements in Andheri West, Mumbai. We deploy staff across Mumbai, Navi Mumbai and Thane.",
+  },
+  {
+    q: "Which brands has Deploymo worked with?",
+    a: "We have staffed events and campaigns for brands including HDFC Bank, Tata Consultancy Services (TCS), Reliance and Jio, ITC, Westside, DMart, Lenskart, Tech Mahindra, Xiaomi and Zomato.",
+  },
+  {
+    q: "How is Deploymo different from other staffing agencies?",
+    a: "We work with our own direct network instead of sub-vendors, brief every team on Google Meet before deployment, and guarantee urgent staff on-site within 30 minutes of approval.",
   },
 ];

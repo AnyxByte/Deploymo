@@ -103,8 +103,6 @@ export function webPageSchema({ path = "/", name, description }) {
 }
 
 export function faqSchema(items = faqs) {
-  // FAQs whose answers still hold [placeholders] are left out of the schema
-  // until the client confirms them.
   const ready = items.filter((f) => !hasPlaceholder(f.a));
   return {
     "@type": "FAQPage",
@@ -155,5 +153,19 @@ export function contactPageSchema({ path = "/contact", name, description }) {
         },
       ],
     },
+  };
+}
+
+export function aboutPageSchema({ path = "/about", name, description }) {
+  return {
+    "@type": "AboutPage",
+    "@id": `${site.url}${path}#webpage`,
+    url: `${site.url}${path}`,
+    name,
+    description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#organization` },
+    mainEntity: { "@id": `${site.url}/#business` },
   };
 }
