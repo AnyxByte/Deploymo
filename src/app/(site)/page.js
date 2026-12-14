@@ -22,6 +22,8 @@ import {
 } from "@/seo/schema";
 import { homeFaqs } from "@/data/faqs";
 
+export const revalidate = 60;
+
 export const metadata = pageMetadata({
   title: homeMeta.title,
   description: homeMeta.description,

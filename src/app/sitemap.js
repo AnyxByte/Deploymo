@@ -1,5 +1,6 @@
 import { site } from "@/data/site";
 import { keywords } from "@/seo/keywords";
+import { getPostSlugs } from "@/sanity/queries";
 
 const LIVE = new Set([
   "/",
@@ -10,7 +11,9 @@ const LIVE = new Set([
   "/terms",
 ]);
 
-export default function sitemap() {
+export const revalidate = 3600;
+
+export default async function sitemap() {
   const now = new Date();
   const all = [
     { url: "/", priority: 1.0, changeFrequency: "weekly" },
@@ -30,7 +33,26 @@ export default function sitemap() {
       changeFrequency: "monthly",
     })),
   ];
-  return all
+  // Blog: the list page plus every published post, straight from Sanity
+  const posts = await getPostSlugs();
+  const blog = posts.length
+    ? [
+        {
+          url: `${site.url}/blog`,
+          lastModified: now,
+          changeFrequency: "weekly",
+          priority: 0.7,
+        },
+        ...posts.map((p) => ({
+          url: `${site.url}/blog/${p.slug}`,
+          lastModified: new Date(p._updatedAt),
+          changeFrequency: "monthly",
+          priority: 0.6,
+        })),
+      ]
+    : [];
+
+  const pages = all
     .filter((p) => LIVE.has(p.url))
     .map((p) => ({
       url: `${site.url}${p.url === "/" ? "" : p.url}`,
@@ -38,4 +60,6 @@ export default function sitemap() {
       changeFrequency: p.changeFrequency,
       priority: p.priority,
     }));
+
+  return [...pages, ...blog];
 }
