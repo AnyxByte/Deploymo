@@ -1,6 +1,5 @@
 export const mainNav = [
   { label: "Services", href: "/services" },
-  { label: "Locations", href: "/locations" },
   { label: "Our Work", href: "/our-work" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
