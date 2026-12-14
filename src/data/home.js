@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 export const heroStats = [
   { value: "500+", label: "staff deployable in a single day", highlight: true },
   { value: "30 min", label: "guaranteed urgent deployment" },
-  { value: "270+", label: "volunteers in a day at Tata Mumbai Marathon" },
+  { value: "270+", label: "volunteers in a day for Tata" },
   { value: "200+", label: "staff in one day for Zomato" },
   { value: `${site.yearsExperience} yrs`, label: "in event staffing" },
 ];
