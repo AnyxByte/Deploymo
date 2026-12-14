@@ -1,7 +1,14 @@
 import { site } from "@/data/site";
 import { keywords } from "@/seo/keywords";
 
-const LIVE = new Set(["/", "/contact", "/about", "/our-work"]);
+const LIVE = new Set([
+  "/",
+  "/contact",
+  "/about",
+  "/our-work",
+  "/privacy",
+  "/terms",
+]);
 
 export default function sitemap() {
   const now = new Date();
@@ -10,6 +17,8 @@ export default function sitemap() {
     { url: "/contact", priority: 0.8, changeFrequency: "yearly" },
     { url: "/about", priority: 0.7, changeFrequency: "yearly" },
     { url: "/our-work", priority: 0.8, changeFrequency: "monthly" },
+    { url: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    { url: "/terms", priority: 0.3, changeFrequency: "yearly" },
     ...keywords.services.map((s) => ({
       url: s.url,
       priority: 0.9,
