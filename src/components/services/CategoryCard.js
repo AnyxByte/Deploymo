@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/Button";
-import { serviceHref } from "@/data/serviceCategories";
+import { popularServices, serviceHref } from "@/data/serviceCategories";
 import CategoryIcon from "./CategoryIcon";
 
 // One service category: photo or icon, name, one-line description,
 // "View services" button and (unless `compact`) 3–4 service links underneath.
-export default function CategoryCard({ category, headingLevel = "h2", compact = false }) {
+export default function CategoryCard({
+  category,
+  headingLevel = "h2",
+  compact = false,
+}) {
   const Heading = headingLevel;
   const { title, text, href, icon, image, services } = category;
 
@@ -32,12 +36,20 @@ export default function CategoryCard({ category, headingLevel = "h2", compact = 
             <CategoryIcon name={icon} />
           </span>
         )}
-        <Heading className="font-display text-[21px] font-bold leading-snug text-ink">{title}</Heading>
+        <Heading className="font-display text-[21px] font-bold leading-snug text-ink">
+          {title}
+        </Heading>
+        <p className="-mt-1.5 text-[13px] font-semibold text-accent">
+          {services.length} services
+        </p>
         <p className="text-[15px] leading-relaxed text-muted">{text}</p>
 
         <Link
           href={href}
-          className={buttonClasses({ variant: "dark", className: "mt-auto self-start" })}
+          className={buttonClasses({
+            variant: "dark",
+            className: "mt-auto self-start",
+          })}
           aria-label={`View ${title.toLowerCase()} services`}
         >
           View services <span aria-hidden="true">→</span>
@@ -46,9 +58,11 @@ export default function CategoryCard({ category, headingLevel = "h2", compact = 
 
       {!compact && (
         <div className="border-t border-line bg-grey px-6 py-5">
-          <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-muted">Popular services</p>
+          <p className="mb-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-muted">
+            Popular services
+          </p>
           <ul className="flex flex-col gap-1.5">
-            {services.slice(0, 4).map((s) => (
+            {popularServices(category).map((s) => (
               <li key={s.id}>
                 <Link
                   href={serviceHref(category, s)}

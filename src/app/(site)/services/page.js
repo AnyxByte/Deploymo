@@ -10,12 +10,12 @@ import Clients from "@/components/sections/home/Clients";
 import QuoteCta from "@/components/sections/shared/QuoteCta";
 import { pageMetadata } from "@/seo/metadata";
 import { graph, organizationSchema, websiteSchema, webPageSchema, breadcrumbSchema, faqSchema } from "@/seo/schema";
-import { serviceCategories, servicesFaqs } from "@/data/serviceCategories";
+import { serviceCategories, servicesFaqs, totalServices } from "@/data/serviceCategories";
 import { site, telHref } from "@/data/site";
 
 const title = "Event Staffing Services in Mumbai | Deploymo";
 const description =
-  "Hire event hostesses, brand promoters, exhibition staff, volunteers, bouncers and temporary manpower in Mumbai, Navi Mumbai and Thane. 7 service categories, one agency.";
+  "Hire event hostesses, brand promoters, exhibition staff, volunteers, bouncers and temporary manpower in Mumbai, Navi Mumbai and Thane. 70+ types of staff, one agency.";
 
 export const metadata = pageMetadata({ title, description, path: "/services" });
 
@@ -59,8 +59,8 @@ export default function ServicesPage() {
             Event staffing services in Mumbai
           </h1>
           <p className="max-w-[720px] text-[19px] leading-relaxed text-muted-light">
-            From hostesses at a product launch to 270+ volunteers at a marathon. Pick the kind of staff you need, or
-            tell us about your event and we&apos;ll put the team together.
+            {totalServices} types of event staff, from hostesses at a product launch to 270+ volunteers at a marathon.
+            Pick the kind of staff you need, or tell us about your event and we&apos;ll put the team together.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <ButtonLink href="#quote" size="lg">Get a quote</ButtonLink>
@@ -71,7 +71,7 @@ export default function ServicesPage() {
 
       <Section tone="grey" aria-labelledby="categories-title">
         <Container className="flex flex-col gap-10">
-          <SectionHeading id="categories-title" eyebrow="7 categories" title="Choose the staff you need">
+          <SectionHeading id="categories-title" eyebrow={`7 categories · ${totalServices} services`} title="Choose the staff you need">
             <p className="text-base leading-relaxed text-muted">
               Each category covers several roles. Open one to see every service, or jump straight to a popular role.
             </p>

@@ -1,5 +1,5 @@
-// The service categories. Each one gets its own page at `href`.
-// `featured: true` shows the card in the dark style.
+import { serviceCategories } from "./serviceCategories";
+
 export const services = [
   {
     href: "/brand-promoters-mumbai",
@@ -70,13 +70,7 @@ export const services = [
   },
 ];
 
-// Options in the quote form's "Staff needed" dropdown.
 export const quoteRoles = [
-  "Brand promoters / sampling",
-  "Hostesses / registration",
-  "Anchors / hosts",
-  "Volunteers",
-  "Multilingual staff",
-  "Bouncers / security",
-  "Other",
+  ...serviceCategories.map((c) => c.title),
+  "Other / not sure",
 ];
