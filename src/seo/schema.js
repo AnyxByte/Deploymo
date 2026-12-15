@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { services } from "@/data/services";
+import { serviceCategories } from "@/data/serviceCategories";
 import { homeFaqs as faqs } from "@/data/faqs";
 
 const clean = (obj) =>
@@ -63,16 +63,20 @@ export function localBusinessSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Event staffing services in Mumbai",
-      itemListElement: services.map((s) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: s.title,
-          description: s.text,
-          url: `${site.url}${s.href}`,
-          areaServed: site.areaServed,
-          provider: { "@id": `${site.url}/#business` },
-        },
+      itemListElement: serviceCategories.map((c) => ({
+        "@type": "OfferCatalog",
+        name: c.title,
+        url: `${site.url}${c.href}`,
+        itemListElement: c.services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.name,
+            url: `${site.url}${c.href}#${s.id}`,
+            areaServed: site.areaServed,
+            provider: { "@id": `${site.url}/#business` },
+          },
+        })),
       })),
     },
   });
@@ -103,6 +107,8 @@ export function webPageSchema({ path = "/", name, description }) {
 }
 
 export function faqSchema(items = faqs) {
+  // FAQs whose answers still hold [placeholders] are left out of the schema
+  // until the client confirms them.
   const ready = items.filter((f) => !hasPlaceholder(f.a));
   return {
     "@type": "FAQPage",
@@ -170,6 +176,7 @@ export function aboutPageSchema({ path = "/about", name, description }) {
   };
 }
 
+// A listing page (e.g. Our Work) with its items as an ItemList.
 export function collectionPageSchema({ path, name, description, items = [] }) {
   return {
     "@type": "CollectionPage",

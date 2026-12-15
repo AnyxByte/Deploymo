@@ -1,6 +1,12 @@
+import { serviceCategories } from "./serviceCategories";
+
 export const mainNav = [
-  { label: "Services", href: "/services" },
-  { label: "Our Work", href: "/our-work" },
+  {
+    label: "Services",
+    href: "/services",
+    children: serviceCategories.map((c) => ({ label: c.title, href: c.href })),
+  },
+  { label: "Our work", href: "/our-work" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -8,7 +14,7 @@ export const mainNav = [
 
 export const companyLinks = [
   { label: "About", href: "/about" },
-  { label: "Our Work", href: "/our-work" },
+  { label: "Our work", href: "/our-work" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
   { label: "Work with us (staff)", href: "/careers" },
