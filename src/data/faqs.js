@@ -17,7 +17,7 @@ export const homeFaqs = [
   },
   {
     q: "What are event staff charges per day in Mumbai?",
-    a: "Rates depend on role, hours and headcount. Brand promoters start at [₹ X] per day and hostesses at [₹ X] per day. Share your brief for an exact quote.",
+    a: "Rates depend on role, hours and headcount. Brand promoters start at ₹800 per day and hostesses at ₹1400 per day. Share your brief for an exact quote.",
   },
   {
     q: "Are your staff briefed about our brand?",

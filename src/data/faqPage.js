@@ -34,7 +34,7 @@ export const faqGroups = [
       },
       {
         q: "Do you take an advance to confirm a booking?",
-        a: "Yes. A booking is confirmed once we confirm it in writing and receive an advance of [X]% of the quoted amount. The balance is due within [X] days of the invoice.",
+        a: "Yes. A booking is confirmed once we confirm it in writing and receive an advance of 30% of the quoted amount.",
       },
       {
         q: "What happens if I cancel or change my booking?",
