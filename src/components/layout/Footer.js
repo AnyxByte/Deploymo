@@ -81,17 +81,14 @@ export default function Footer() {
           © {new Date().getFullYear()} {site.name}. All rights reserved.
         </p>
         <p>
-          {legalLinks.map((l) => (
+          {legalLinks.map((l, i) => (
             <span key={l.href}>
+              {i > 0 && " · "}
               <Link href={l.href} className={link}>
                 {l.label}
               </Link>
-              {" · "}
             </span>
           ))}
-          <a href="/sitemap.xml" className={link}>
-            Sitemap
-          </a>
         </p>
       </Container>
     </footer>
