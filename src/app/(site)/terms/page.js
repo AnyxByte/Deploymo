@@ -93,44 +93,10 @@ const sections = [
           says otherwise.
         </li>
         <li>
-          Staff working beyond the agreed hours are charged at the overtime rate
-          in the quote, or [₹ X] per staff per extra hour if none is stated.
-        </li>
-        <li>
           Travel, stay and food outside the agreed location or hours are charged
           at actual cost, if agreed in advance.
         </li>
-        <li>
-          We may charge interest of [X]% per month on overdue amounts and pause
-          future bookings until they are paid.
-        </li>
       </ul>
-    ),
-  },
-  {
-    id: "cancellations",
-    title: "Cancellations and changes",
-    content: (
-      <>
-        <p>If you cancel a confirmed booking, these charges apply:</p>
-        <ul>
-          <li>
-            More than [7] days before the event: [advance refunded / X% of the
-            booking value].
-          </li>
-          <li>
-            Between [7] days and [48] hours before: [X]% of the booking value.
-          </li>
-          <li>
-            Less than [48] hours before, or a no-show by you: [100]% of the
-            booking value.
-          </li>
-        </ul>
-        <p>
-          If an event is shortened or postponed after staff have reported, the
-          full day&apos;s charges for those staff still apply.
-        </p>
-      </>
     ),
   },
   {
@@ -145,8 +111,7 @@ const sections = [
             and the on-site contact person.
           </li>
           <li>
-            Provide a safe workplace, drinking water, toilet access and
-            reasonable breaks, plus meals for shifts longer than [8] hours.
+            Provide a safe workplace, drinking water, toilet access and meals.
           </li>
           <li>
             Treat our staff with respect. We do not tolerate harassment of any
@@ -185,18 +150,6 @@ const sections = [
         </li>
         <li>We are responsible for paying our staff.</li>
       </ul>
-    ),
-  },
-  {
-    id: "non-solicitation",
-    title: "Hiring our staff directly",
-    content: (
-      <p>
-        During a booking and for [6] months after it ends, you agree not to hire
-        or book, directly or through another agency, any staff member we
-        introduced to you without our written consent. If you do, a placement
-        fee of [₹ X / X% of their annual pay] per person applies.
-      </p>
     ),
   },
   {
