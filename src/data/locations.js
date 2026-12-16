@@ -31,12 +31,22 @@ export const locations = {
 };
 
 export const audiences = [
-  "Event organisers",
+  "Event organisers & agencies",
+  "Brands & marketing teams",
   "FMCG & D2C brands",
-  "Corporates",
-  "Exhibitors",
-  "Wedding planners",
+  "Corporates & HR teams",
+  "Exhibitors & trade show organisers",
+  "Wedding planners & families",
   "Food & delivery apps",
-  "Sports events",
-  "Retail & malls",
+  "Sports & marathon organisers",
+  "Concert & entertainment promoters",
+  "Retail chains & malls",
+  "Hotels & hospitality brands",
+  "Banks & financial services",
+  "Pharmacy & healthcare chains",
+  "Tech & telecom companies",
+  "Startups & app companies",
+  "Real estate developers",
+  "Colleges & universities",
+  "Market research firms",
 ];
