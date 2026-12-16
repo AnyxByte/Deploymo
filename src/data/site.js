@@ -11,7 +11,7 @@ export const site = {
   url: "https://www.deploymo.com",
   tagline: "Event Staffing Agency in Mumbai",
   description:
-    "Deploymo is an event staffing and promotional manpower agency in Mumbai, Navi Mumbai and Thane. Brand promoters, hostesses, anchors, volunteers, multilingual staff and bouncers. 500 staff in a day, urgent staff in 30 minutes.",
+    "Deploymo is an event staffing and promotional manpower agency in Mumbai, Navi Mumbai and Thane. Brand promoters, hostesses, anchors, volunteers, multilingual staff and bouncers. 500 staff in a day, urgent staff ready in 30 minutes.",
   phone: "+918982652749",
   phoneDisplay: "+91 89826 52749",
   whatsapp: "918982652749",

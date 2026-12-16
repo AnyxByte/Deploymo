@@ -1,11 +1,11 @@
 export const homeFaqs = [
   {
     q: "How fast can you deploy event staff in Mumbai?",
-    a: "For planned events we confirm your team the same day. For urgent requirements we guarantee staff on-site within 30 minutes of approval, anywhere in Mumbai, Navi Mumbai and Thane.",
+    a: "For planned events we confirm your team the same day. For urgent requirements we guarantee staff will be ready within 30 minutes of approval, anywhere in Mumbai, Navi Mumbai and Thane.",
   },
   {
     q: "How many staff can you provide for one event?",
-    a: "More than 500 staff in a single day from our direct network. We've deployed 270+ staff in one day for Zomato and 200+ volunteers at the Tata Mumbai Marathon.",
+    a: "More than 500 staff in a single day from our direct network. We've deployed 270+ volunteers in one day at the Tata Mumbai Marathon and 200+ staff in one day for Zomato.",
   },
   {
     q: "Can you provide staff for multi-day campaigns?",
@@ -28,7 +28,7 @@ export const homeFaqs = [
 export const contactFaqs = [
   {
     q: "How do I book event staff urgently in Mumbai?",
-    a: "Call or WhatsApp us with the role, headcount and venue. For urgent requirements we guarantee staff on-site within 30 minutes of your approval, anywhere in Mumbai, Navi Mumbai and Thane.",
+    a: "Call or WhatsApp us with the role, headcount and venue. For urgent requirements we guarantee staff will be ready within 30 minutes of your approval, anywhere in Mumbai, Navi Mumbai and Thane. Travel time to your venue depends on distance and traffic.",
   },
   {
     q: "What details should I share to get a quote?",
@@ -59,6 +59,6 @@ export const aboutFaqs = [
   },
   {
     q: "How is Deploymo different from other staffing agencies?",
-    a: "We work with our own direct network instead of sub-vendors, brief every team on Google Meet before deployment, and guarantee urgent staff on-site within 30 minutes of approval.",
+    a: "We work with our own direct network instead of sub-vendors, brief every team on Google Meet before deployment, and guarantee urgent staff will be ready within 30 minutes of approval.",
   },
 ];

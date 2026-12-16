@@ -2,6 +2,7 @@ import { site } from "@/data/site";
 import { keywords } from "@/seo/keywords";
 import { getPostSlugs } from "@/sanity/queries";
 import { serviceCategories } from "@/data/serviceCategories";
+import { categoryPages } from "@/data/categoryPages";
 
 const LIVE = new Set([
   "/",
@@ -11,6 +12,8 @@ const LIVE = new Set([
   "/privacy",
   "/terms",
   "/services",
+  "/faq",
+  ...Object.keys(categoryPages).map((slug) => `/services/${slug}`),
 ]);
 
 export const revalidate = 3600;
@@ -25,6 +28,7 @@ export default async function sitemap() {
     { url: "/privacy", priority: 0.3, changeFrequency: "yearly" },
     { url: "/terms", priority: 0.3, changeFrequency: "yearly" },
     { url: "/services", priority: 0.9, changeFrequency: "monthly" },
+    { url: "/faq", priority: 0.6, changeFrequency: "monthly" },
     ...serviceCategories.map((c) => ({
       url: c.href,
       priority: 0.9,
@@ -41,7 +45,7 @@ export default async function sitemap() {
       changeFrequency: "monthly",
     })),
   ];
-  // Blog: the list page plus every published post, straight from Sanity
+
   const posts = await getPostSlugs();
   const blog = posts.length
     ? [
