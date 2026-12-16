@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { buttonClasses } from "@/components/ui/Button";
-import { quoteRoles } from "@/data/services";
+import { serviceCategories } from "@/data/serviceCategories";
 import { site, telHref, waHref } from "@/data/site";
 
 // "2026-12-24" → "24 Dec 2026"
 function formatDate(value) {
   if (!value) return "";
   const [y, m, d] = value.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 // Number of event days, counting both the start and end day
@@ -24,8 +29,24 @@ const row = "flex flex-col gap-3 sm:flex-row";
 
 // Works without a backend: opens WhatsApp with the brief filled in.
 // To also store leads, POST `data` to your API in handleSubmit first.
+const OTHER = "other";
+const NOT_SURE = "Not sure / several roles";
+
 export default function QuoteForm() {
+  const pathname = usePathname();
+  // On a category page (/services/promotional-staff) that category is pre-selected
+  const pageCategory =
+    serviceCategories.find((c) => pathname === c.href)?.slug ?? "";
+
   const [sent, setSent] = useState(false);
+  const [category, setCategory] = useState(pageCategory);
+  const [service, setService] = useState("");
+  const selected = serviceCategories.find((c) => c.slug === category);
+
+  useEffect(() => {
+    setCategory(pageCategory);
+    setService("");
+  }, [pageCategory]);
   const [today, setToday] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
@@ -33,7 +54,11 @@ export default function QuoteForm() {
   // "Today" is set in the browser (not on the server) so past dates can't be picked
   useEffect(() => {
     const now = new Date();
-    setToday(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+    setToday(
+      new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 10),
+    );
   }, []);
 
   function handleStartChange(e) {
@@ -51,13 +76,22 @@ export default function QuoteForm() {
         ? `${formatDate(data.startDate)} (1 day)`
         : `${formatDate(data.startDate)} to ${formatDate(data.endDate)} (${days} days)`;
 
+    const staff = selected
+      ? `Category: ${selected.title}\nRole: ${data.service}`
+      : `Staff needed: ${data.otherRole}`;
+
     const msg =
       `Hi Deploymo, I need event staff.\n` +
-      `Role: ${data.role}\nHow many: ${data.count}\nDates: ${dates}\n` +
+      `${staff}\nHow many: ${data.count}\nDates: ${dates}\n` +
       `Venue: ${data.venue}\nName: ${data.name}\nPhone: ${data.phone}`;
 
     if (typeof window.gtag === "function") {
-      window.gtag("event", "generate_lead", { method: "quote_form", role: data.role, event_days: days });
+      window.gtag("event", "generate_lead", {
+        method: "quote_form",
+        category: selected?.title ?? "Other",
+        role: data.service ?? data.otherRole,
+        event_days: days,
+      });
     }
     window.open(waHref(msg), "_blank", "noopener");
     setSent(true);
@@ -71,24 +105,88 @@ export default function QuoteForm() {
       className="flex min-w-0 max-w-[540px] flex-[1_1_440px] scroll-mt-28 flex-col gap-4 rounded-[18px] bg-white p-[22px] text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-8"
     >
       <div>
-        <h2 id="quote-title" className="mb-1 font-display text-[22px] font-bold leading-tight">
+        <h2
+          id="quote-title"
+          className="mb-1 font-display text-[22px] font-bold leading-tight"
+        >
           Request event staff
         </h2>
-        <p className="text-sm text-muted">Tell us what you need and we&apos;ll send you a quote.</p>
+        <p className="text-sm text-muted">
+          Tell us what you need and we&apos;ll send you a quote.
+        </p>
       </div>
 
+      {/* Step 1: category, step 2: the service inside it */}
+      <label className={label}>
+        Type of staff
+        <select
+          name="category"
+          required
+          value={category}
+          onChange={(e) => {
+            setCategory(e.target.value);
+            setService("");
+          }}
+          className={field}
+        >
+          <option value="" disabled>
+            Select a category
+          </option>
+          {serviceCategories.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.title}
+            </option>
+          ))}
+          <option value={OTHER}>Other / not sure</option>
+        </select>
+      </label>
+
       <div className={row}>
-        <label className={label}>
-          Staff needed
-          <select name="role" required defaultValue={quoteRoles[0]} className={field}>
-            {quoteRoles.map((r) => (
-              <option key={r}>{r}</option>
-            ))}
-          </select>
-        </label>
-        <label className={label}>
+        {category === OTHER ? (
+          <label className={label}>
+            What staff do you need?
+            <input
+              name="otherRole"
+              type="text"
+              required
+              placeholder="e.g. 10 hostesses and 4 bouncers"
+              className={field}
+            />
+          </label>
+        ) : (
+          <label className={label}>
+            Role
+            <select
+              name="service"
+              required
+              disabled={!selected}
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+              className={`${field} disabled:cursor-not-allowed disabled:bg-grey disabled:text-muted-lighter`}
+            >
+              <option value="" disabled>
+                {selected ? "Select a role" : "Pick a category first"}
+              </option>
+              {selected?.services.map((s) => (
+                <option key={s.id} value={s.name}>
+                  {s.name}
+                </option>
+              ))}
+              {selected && <option value={NOT_SURE}>{NOT_SURE}</option>}
+            </select>
+          </label>
+        )}
+        <label className={`${label} sm:max-w-[140px]`}>
           How many
-          <input name="count" type="number" min="1" inputMode="numeric" placeholder="e.g. 40" required className={field} />
+          <input
+            name="count"
+            type="number"
+            min="1"
+            inputMode="numeric"
+            placeholder="e.g. 40"
+            required
+            className={field}
+          />
         </label>
       </div>
 
@@ -121,17 +219,36 @@ export default function QuoteForm() {
 
       <label className={label}>
         Venue / area
-        <input name="venue" type="text" placeholder="e.g. Jio World Centre, BKC" required className={field} />
+        <input
+          name="venue"
+          type="text"
+          placeholder="e.g. Jio World Centre, BKC"
+          required
+          className={field}
+        />
       </label>
 
       <div className={row}>
         <label className={label}>
           Your name
-          <input name="name" type="text" autoComplete="name" required className={field} />
+          <input
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            className={field}
+          />
         </label>
         <label className={label}>
           Phone number
-          <input name="phone" type="tel" autoComplete="tel" placeholder="+91" required className={field} />
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+91"
+            required
+            className={field}
+          />
         </label>
       </div>
 
@@ -145,7 +262,10 @@ export default function QuoteForm() {
         ) : (
           <>
             Event starting now?{" "}
-            <a href={telHref} className="text-accent underline hover:text-accent-dark">
+            <a
+              href={telHref}
+              className="text-accent underline hover:text-accent-dark"
+            >
               Call {site.phoneDisplay}
             </a>
           </>
