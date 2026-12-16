@@ -69,7 +69,7 @@ export default function Footer() {
         <FooterColumn
           title="Services"
           links={serviceCategories.map((c) => ({
-            label: c.title,
+            label: `${c.title} in Mumbai`,
             href: c.href,
           }))}
         />
