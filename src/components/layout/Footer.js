@@ -2,7 +2,6 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { site, telHref } from "@/data/site";
 import { serviceCategories } from "@/data/serviceCategories";
-import { locations } from "@/data/locations";
 import { companyLinks, legalLinks } from "@/data/navigation";
 
 const link = "text-muted-lighter no-underline hover:text-white";
@@ -26,16 +25,6 @@ function FooterColumn({ title, links }) {
 
 export default function Footer() {
   const a = site.address;
-  const { mumbai, naviMumbai, thane } = locations;
-  const locationLinks = [
-    { label: "Event staff in Mumbai", href: mumbai.href },
-    { label: "Event staff in Navi Mumbai", href: naviMumbai.href },
-    { label: "Event staff in Thane", href: thane.href },
-    ...[...mumbai.areas.slice(0, 2), naviMumbai.areas[0]].map((ar) => ({
-      label: `Event staff in ${ar.name}`,
-      href: ar.href,
-    })),
-  ];
 
   return (
     <footer className="bg-ink text-sm text-muted-lighter">
@@ -84,7 +73,6 @@ export default function Footer() {
             href: c.href,
           }))}
         />
-        <FooterColumn title="Locations" links={locationLinks} />
         <FooterColumn title="Company" links={companyLinks} />
       </Container>
 

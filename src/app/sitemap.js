@@ -13,6 +13,7 @@ const LIVE = new Set([
   "/terms",
   "/services",
   "/faq",
+  "/careers",
   ...Object.keys(categoryPages).map((slug) => `/services/${slug}`),
 ]);
 
@@ -29,6 +30,7 @@ export default async function sitemap() {
     { url: "/terms", priority: 0.3, changeFrequency: "yearly" },
     { url: "/services", priority: 0.9, changeFrequency: "monthly" },
     { url: "/faq", priority: 0.6, changeFrequency: "monthly" },
+    { url: "/careers", priority: 0.5, changeFrequency: "monthly" },
     ...serviceCategories.map((c) => ({
       url: c.href,
       priority: 0.9,
