@@ -100,10 +100,6 @@ export const categoryPages = {
     },
     faqs: [
       {
-        q: "How much does an event hostess cost in Mumbai?",
-        a: "Event hostess charges start from [₹ X] per hostess for an [8]-hour shift. The final rate depends on the hours, language skills, attire and how many hostesses you need. Share your brief and we'll send you an exact quote.",
-      },
-      {
         q: "Can hostesses wear our brand uniform or traditional attire?",
         a: "Yes. Hostesses can wear your brand T-shirts or uniforms, formal western wear, or traditional Indian attire such as sarees. Tell us the dress code in your brief.",
       },
@@ -206,10 +202,6 @@ export const categoryPages = {
     },
     faqs: [
       {
-        q: "How much does a brand promoter cost per day in Mumbai?",
-        a: "Brand promoter charges start from [₹ X] per promoter per day for an [8]-hour shift. The rate depends on the hours, the type of promotion, language skills and the number of promoters. Share your brief for an exact quote.",
-      },
-      {
         q: "What is the difference between a brand promoter and sampling staff?",
         a: "A brand promoter pitches and sells your product, while sampling staff focus on letting people try it. Many campaigns combine both: sampling to get attention and promoters to convert it into sales.",
       },
@@ -310,10 +302,6 @@ export const categoryPages = {
       },
     },
     faqs: [
-      {
-        q: "How much does exhibition stall staff cost in Mumbai?",
-        a: "Exhibition staff charges start from [₹ X] per person per day. The rate depends on the role, show hours, number of days and language skills. Share the show name, dates and stall size for an exact quote.",
-      },
       {
         q: "Which exhibition venues in Mumbai do you cover?",
         a: "All major venues in Mumbai, Navi Mumbai and Thane, including Jio World Convention Centre in BKC, Bombay Exhibition Centre (NESCO) in Goregaon and World Trade Centre in Cuffe Parade.",
@@ -419,10 +407,6 @@ export const categoryPages = {
     },
     faqs: [
       {
-        q: "How much does event crew or volunteer staffing cost in Mumbai?",
-        a: "Event crew and volunteer charges start from [₹ X] per person per day. The rate depends on the role, shift length, early-morning or night hours and the number of people. Share your event details for an exact quote.",
-      },
-      {
         q: "Can you provide hundreds of volunteers for one event?",
         a: "Yes. We deployed 270+ volunteers in a single day for the Tata Mumbai Marathon, with zone-wise briefing and team leaders.",
       },
@@ -507,10 +491,6 @@ export const categoryPages = {
       },
     },
     faqs: [
-      {
-        q: "How much do event bouncers cost in Mumbai?",
-        a: "Event bouncer charges start from [₹ X] per bouncer for an [8]-hour shift. The rate depends on the event type, hours, number of bouncers and whether you need male or female security. Share your event details for an exact quote.",
-      },
       {
         q: "Do you provide female bouncers and security staff?",
         a: "[Yes. We provide female security staff for frisking, women's entry lanes and events with a large female audience.]",
@@ -614,10 +594,6 @@ export const categoryPages = {
     },
     faqs: [
       {
-        q: "How much do field staff and merchandisers cost in Mumbai?",
-        a: "Field staff charges start from [₹ X] per person per day. The rate depends on the role, the number of locations, travel and the length of the project. Share your project details for an exact quote.",
-      },
-      {
         q: "How do I know the field work was actually done?",
         a: "Supervisors send daily reports with photos, timings and numbers from each location, so you can check the work without being on the ground.",
       },
@@ -717,10 +693,6 @@ export const categoryPages = {
       },
     },
     faqs: [
-      {
-        q: "How much does temporary staffing cost in Mumbai?",
-        a: "Temporary staff charges start from [₹ X] per person per day. The rate depends on the role, hours, number of days and how many staff you need. Share your requirement for an exact quote.",
-      },
       {
         q: "How quickly can you provide temporary staff?",
         a: "For urgent needs we can have staff on the way within 30 minutes in Mumbai, Navi Mumbai and Thane. For larger teams, a few days' notice helps us brief everyone properly.",
