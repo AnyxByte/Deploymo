@@ -5,7 +5,7 @@ const nextConfig = {
   trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    // Blog photos uploaded in Sanity
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
   async headers() {
@@ -15,15 +15,29 @@ const nextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Security headers flagged in the SEO audit
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
         ],
       },
     ];
   },
-  // Keep old URLs from the current deploymo.com alive. Add every old URL here
-  // with a 301 to its new home before launch.
+
   async redirects() {
     return [
-      // { source: '/old-blog-post-slug', destination: '/blog/new-slug', permanent: true },
+      {
+        source: "/blog/how-deploymo-enhances-btl-events",
+        destination: "/services/promotional-staff#btl-activation-staff",
+        permanent: true,
+      },
+      // { source: '/old-page', destination: '/new-page', permanent: true },
     ];
   },
 };
