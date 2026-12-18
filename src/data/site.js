@@ -1,10 +1,3 @@
-// Single source of truth for Deploymo's name, address and phone (NAP).
-// Google matches these against the Google Business Profile and directory
-// listings, so they must be IDENTICAL everywhere.
-//
-// Fields set to null are placeholders: the schema and UI leave them out until
-// they are filled in. Never fill them with made-up values.
-
 export const site = {
   name: "Deploymo",
   legalName: "Deploymo", // TODO: registered company name, if different
@@ -32,8 +25,8 @@ export const site = {
   googleMapsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=19.120317,72.829515",
 
-  rating: 4.7, // e.g. 4.9
-  reviewCount: 7, // e.g. 120
+  rating: null, // e.g. 4.9
+  reviewCount: null, // e.g. 120
 
   social: [
     // TODO: add real profile URLs; they become schema.org sameAs links

@@ -32,18 +32,7 @@ export function localBusinessSchema() {
     ? clean({ "@type": "PostalAddress", ...site.address })
     : null;
 
-  const rating =
-    site.rating && site.reviewCount
-      ? {
-          "@type": "AggregateRating",
-          ratingValue: site.rating,
-          reviewCount: site.reviewCount,
-          bestRating: 5,
-        }
-      : null;
-
   return clean({
-    // EmploymentAgency is the closest schema.org LocalBusiness type
     "@type": ["EmploymentAgency", "LocalBusiness"],
     "@id": `${site.url}/#business`,
     name: site.name,
@@ -55,28 +44,35 @@ export function localBusinessSchema() {
     priceRange: "₹₹",
     address,
     geo: site.geo ? { "@type": "GeoCoordinates", ...site.geo } : null,
-    openingHours: site.openingHours,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:00",
+        closes: "20:00",
+      },
+    ],
     hasMap: site.googleMapsUrl,
     areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
-    aggregateRating: rating,
     parentOrganization: { "@id": `${site.url}/#organization` },
+    // Categories only: each category page carries its own detailed Service data
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Event staffing services in Mumbai",
       itemListElement: serviceCategories.map((c) => ({
-        "@type": "OfferCatalog",
-        name: c.title,
-        url: `${site.url}${c.href}`,
-        itemListElement: c.services.map((s) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: s.name,
-            url: `${site.url}${c.href}#${s.id}`,
-            areaServed: site.areaServed,
-            provider: { "@id": `${site.url}/#business` },
-          },
-        })),
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: c.title,
+          url: `${site.url}${c.href}`,
+        },
       })),
     },
   });
@@ -120,8 +116,15 @@ export function faqSchema(items = faqs) {
   };
 }
 
+// Every page gets the Organization and LocalBusiness nodes once, so @id
+// references like provider: { "@id": ".../#business" } always resolve.
 export function graph(...nodes) {
-  return { "@context": "https://schema.org", "@graph": nodes };
+  const all = nodes.filter(Boolean);
+  const ids = new Set(all.map((n) => n["@id"]));
+  if (!ids.has(`${site.url}/#organization`)) all.unshift(organizationSchema());
+  if (!ids.has(`${site.url}/#business`))
+    all.splice(1, 0, localBusinessSchema());
+  return { "@context": "https://schema.org", "@graph": all };
 }
 
 export function breadcrumbSchema(items) {

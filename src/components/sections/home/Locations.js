@@ -5,42 +5,38 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 import { locations, audiences } from "@/data/locations";
 
-function AreaLinks({ areas, dark }) {
+function AreaList({ areas, dark }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {areas.map((a) => (
-        <li key={a.href}>
-          {/* aria-label adds the local keyword for each area page */}
-          <Link
-            href={a.href}
-            aria-label={`Event staff in ${a.name}`}
-            className={cn(
-              "inline-block rounded-lg border px-3 py-2 text-sm no-underline",
-              dark
-                ? "border-line-dark text-accent-pale hover:text-white"
-                : "border-[#d1d5db] text-ink hover:text-accent",
-            )}
-          >
-            {a.name}
-          </Link>
+        <li
+          key={a.name}
+          className={cn(
+            "inline-block rounded-lg border px-3 py-2 text-sm",
+            dark
+              ? "border-line-dark text-accent-pale"
+              : "border-[#d1d5db] text-ink",
+          )}
+        >
+          {a.name}
         </li>
       ))}
     </ul>
   );
 }
 
-function LocationCard({ city, title, dark = false, className }) {
+function LocationCard({ title, href, areas, dark = false, className }) {
   return (
     <div
       className={cn(
         "flex flex-col gap-3.5 rounded-[20px] p-8",
-        dark ? "bg-ink" : "bg-grey",
+        dark ? "bg-ink text-white" : "bg-grey text-ink",
         className,
       )}
     >
       <h3 className="font-display text-2xl font-bold">
         <Link
-          href={city.href}
+          href={href}
           className={cn(
             "no-underline",
             dark
@@ -51,7 +47,7 @@ function LocationCard({ city, title, dark = false, className }) {
           {title} →
         </Link>
       </h3>
-      <AreaLinks areas={city.areas} dark={dark} />
+      <AreaList areas={areas} dark={dark} />
     </div>
   );
 }
@@ -75,19 +71,22 @@ export default function Locations() {
 
         <div className="flex flex-wrap gap-5">
           <LocationCard
-            city={mumbai}
             title="Event staffing in Mumbai"
+            href="/locations#mumbai"
+            areas={mumbai.areas}
             dark
             className="flex-[2_1_460px]"
           />
           <LocationCard
-            city={naviMumbai}
             title="Event staffing in Navi Mumbai"
+            href="/locations#navi-mumbai"
+            areas={naviMumbai.areas}
             className="flex-[1_1_260px]"
           />
           <LocationCard
-            city={thane}
             title="Event staffing in Thane"
+            href="/locations#thane"
+            areas={thane.areas}
             className="flex-[1_1_260px]"
           />
         </div>

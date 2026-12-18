@@ -28,7 +28,6 @@ export const metadata = {
   creator: site.name,
   publisher: site.name,
   formatDetection: { telephone: true, email: true, address: true },
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -37,22 +36,39 @@ export const metadata = {
     title: homeMeta.title,
     description: homeMeta.description,
   },
-  twitter: { card: "summary_large_image", title: homeMeta.title, description: homeMeta.description },
+  twitter: {
+    card: "summary_large_image",
+    title: homeMeta.title,
+    description: homeMeta.description,
+  },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   // TODO: paste the token from Google Search Console → Settings → Ownership.
   // verification: { google: "xxxxxxxx" },
   category: "business",
 };
 
-export const viewport = { themeColor: "#0B0F19", width: "device-width", initialScale: 1 };
+export const viewport = {
+  themeColor: "#0B0F19",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${grotesk.variable} scroll-smooth`}>
+    <html
+      lang="en-IN"
+      className={`${inter.variable} ${grotesk.variable} scroll-smooth`}
+    >
       <body className="bg-white font-sans text-ink antialiased">
         <a
           href="#main"
