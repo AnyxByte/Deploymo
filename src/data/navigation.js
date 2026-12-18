@@ -6,6 +6,7 @@ export const mainNav = [
     href: "/services",
     children: serviceCategories.map((c) => ({ label: c.title, href: c.href })),
   },
+  { label: "Locations", href: "/locations" },
   { label: "Our work", href: "/our-work" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
