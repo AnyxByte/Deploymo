@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import { site } from "@/data/site";
 import { homeMeta, keywords } from "@/seo/keywords";
 import "./globals.css";
+import Analytics from "@/components/seo/Analytics";
 
 // Fonts are self-hosted from npm: no request to Google, no layout shift.
 const inter = localFont({
@@ -77,6 +78,7 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );
