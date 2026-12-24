@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" rx="112" fill="#0B0F19"/><g transform="translate(46.00 90.00) scale(2.1000)">
+<defs><mask id="cutf" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="150">
+<rect width="200" height="150" fill="#fff"/>
+<ellipse cx="100" cy="50" rx="19" ry="23" fill="#000" stroke="#000" stroke-width="10"/>
+<path d="M60 148C60 104 77 87 100 85C123 87 140 104 140 148Z" fill="#000" stroke="#000" stroke-width="10"/>
+</mask></defs>
+<g mask="url(#cutf)" fill="#FDBA74">
+<ellipse cx="58" cy="44" rx="15" ry="19"/><path d="M26 136C26 96 40 80 58 78C76 80 90 96 90 136Z"/>
+<ellipse cx="142" cy="44" rx="15" ry="19"/><path d="M110 136C110 96 124 80 142 78C160 80 174 96 174 136Z"/>
+</g>
+<g fill="#F97316"><ellipse cx="100" cy="50" rx="19" ry="23"/><path d="M60 148C60 104 77 87 100 85C123 87 140 104 140 148Z"/></g>
+<path d="M86 88L100 116L114 88C110 86 105 85 100 85C95 85 90 86 86 88Z" fill="#FFF4EC"/>
+<path d="M96 93H104L106 100L102 130L100 134L98 130L94 100Z" fill="#0B0F19"/>
+<path d="M96 93H104L102 99H98Z" fill="#0B0F19"/>
+</g></svg>
