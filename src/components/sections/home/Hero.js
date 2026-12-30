@@ -32,7 +32,7 @@ export default function Hero() {
 
       <Container className="flex flex-wrap items-center gap-14 pb-14 pt-12 sm:pb-[88px] sm:pt-[72px]">
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-6">
-          <p className="inline-flex items-center gap-2 self-start rounded-full bg-[#1a2130]/80 px-3.5 backdrop-blur-sm py-1.5 text-sm font-semibold text-accent-pale">
+          <p className="hidden items-center gap-2 self-start sm:inline-flex rounded-full bg-[#1a2130]/80 px-3.5 backdrop-blur-sm py-1.5 text-sm font-semibold text-accent-pale">
             <span
               aria-hidden="true"
               className="size-2 rounded-full bg-[#22c55e]"

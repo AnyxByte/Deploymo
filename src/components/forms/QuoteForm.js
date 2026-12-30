@@ -23,9 +23,10 @@ function countDays(start, end) {
 }
 
 const field =
-  "min-h-11 w-full min-w-0 rounded-[10px] border border-[#d1d5db] bg-white px-3 text-base font-normal text-ink placeholder:text-[#9ca3af] focus:border-accent";
-const label = "flex min-w-0 flex-1 flex-col gap-1.5 text-[13px] font-semibold";
-const row = "flex flex-col gap-3 sm:flex-row";
+  "min-h-10 w-full min-w-0 rounded-[10px] border border-[#d1d5db] bg-white px-3 text-base font-normal text-ink placeholder:text-[#9ca3af] focus:border-accent sm:min-h-11";
+const label =
+  "flex min-w-0 flex-1 flex-col gap-1 text-[13px] font-semibold sm:gap-1.5";
+const row = "flex flex-row gap-3";
 
 // Works without a backend: opens WhatsApp with the brief filled in.
 // To also store leads, POST `data` to your API in handleSubmit first.
@@ -102,16 +103,16 @@ export default function QuoteForm() {
       id="quote"
       onSubmit={handleSubmit}
       aria-labelledby="quote-title"
-      className="flex min-w-0 max-w-[540px] flex-[1_1_440px] scroll-mt-28 flex-col gap-4 rounded-[18px] bg-white p-[22px] text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-8"
+      className="flex min-w-0 max-w-[540px] flex-[1_1_440px] scroll-mt-28 flex-col gap-3 rounded-[18px] bg-white p-4 text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:gap-4 sm:p-8"
     >
       <div>
         <h2
           id="quote-title"
-          className="mb-1 font-display text-[22px] font-bold leading-tight"
+          className="mb-1 font-display text-[19px] font-bold leading-tight sm:text-[22px]"
         >
           Request event staff
         </h2>
-        <p className="text-sm text-muted">
+        <p className="hidden text-sm text-muted sm:block">
           Tell us what you need and we&apos;ll send you a quote.
         </p>
       </div>
@@ -176,7 +177,7 @@ export default function QuoteForm() {
             </select>
           </label>
         )}
-        <label className={`${label} sm:max-w-[140px]`}>
+        <label className={`${label} max-w-[96px] sm:max-w-[140px]`}>
           How many
           <input
             name="count"
@@ -256,7 +257,10 @@ export default function QuoteForm() {
         Get my quote
       </button>
 
-      <p role="status" className="text-center text-sm text-muted">
+      <p
+        role="status"
+        className={`${sent ? "block" : "hidden sm:block"} text-center text-sm text-muted`}
+      >
         {sent ? (
           "Opening WhatsApp with your brief…"
         ) : (
