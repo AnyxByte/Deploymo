@@ -25,6 +25,7 @@ function mapSrc() {
 
 export default function Office() {
   const a = site.address;
+  const r = site.registeredOffice;
   const map = mapSrc();
   const details = [
     [
@@ -47,7 +48,6 @@ export default function Office() {
       "Hours",
       site.openingHours ? site.openingHours.join(", ") : "[Opening hours]",
     ],
-    ["We cover", "Mumbai, Navi Mumbai and Thane"],
   ];
 
   return (
@@ -55,7 +55,7 @@ export default function Office() {
       <Container className="flex flex-wrap items-stretch gap-12">
         <div className="flex flex-[1_1_360px] flex-col items-start gap-[18px]">
           <p className="text-[13px] font-bold uppercase tracking-[0.1em] text-accent">
-            Our office
+            Our offices
           </p>
           <h2
             id="office-title"
@@ -63,16 +63,39 @@ export default function Office() {
           >
             Deploymo, Mumbai
           </h2>
+
           {/* NAP: must match the Google Business Profile exactly */}
-          <address className="text-[17px] not-italic leading-[1.7]">
-            <strong>{site.name}</strong>
-            <br />
-            {a.streetAddress ?? "[Office no., Building, Street]"}
-            <br />
-            {a.addressLocality}, {a.addressRegion} {a.postalCode ?? "[400xxx]"}
-            <br />
-            India
-          </address>
+          <div className="flex flex-col gap-1">
+            <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
+              Operational office
+            </p>
+            <address className="text-[17px] not-italic leading-[1.7]">
+              <strong>{site.name}</strong>
+              <br />
+              {a.streetAddress ?? "[Office no., Building, Street]"}
+              <br />
+              {a.addressLocality}, {a.addressRegion}{" "}
+              {a.postalCode ?? "[400xxx]"}
+              <br />
+              India
+            </address>
+          </div>
+
+          {r && (
+            <div className="flex flex-col gap-1">
+              <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
+                Registered office
+              </p>
+              <address className="text-[17px] not-italic leading-[1.7]">
+                {r.streetAddress}
+                <br />
+                {r.addressLocality}, {r.addressRegion} {r.postalCode}
+                <br />
+                India
+              </address>
+            </div>
+          )}
+
           <dl className="flex w-full flex-col gap-3">
             {details.map(([label, value]) => (
               <div key={label} className="flex gap-4 border-b border-line pb-3">

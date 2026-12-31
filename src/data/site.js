@@ -20,6 +20,13 @@ export const site = {
     postalCode: "400053",
     addressCountry: "IN",
   },
+  // Registered office (shown on the contact page). Not used in schema: local SEO uses the Mumbai address above.
+  registeredOffice: {
+    streetAddress: "Near Raza Masjid, Mundipura, Parshad Office, Ward No. 43",
+    addressLocality: "Khandwa",
+    addressRegion: "Madhya Pradesh",
+    postalCode: "450001",
+  },
   geo: { latitude: 19.120317, longitude: 72.829515 },
   openingHours: ["Mo-Sa 09:00-20:00"],
   googleMapsUrl:
