@@ -1,14 +1,3 @@
-// Content for each service category page at /services/<slug>.
-// A category page goes live as soon as it has an entry here.
-//
-// SEO notes
-// - seoTitle: under 60 characters, main keyword first.
-// - h1 and each service's h2 carry the search phrases people use
-//   ("event hostess agency in Mumbai", "brand promoters in Mumbai", …).
-// - Text in [square brackets] is a placeholder: fill it before launch.
-//   FAQs with placeholders are kept out of Google's FAQ data until filled.
-// - heroImage / service image: optional photos, e.g. "/images/services/hostesses.jpg"
-
 export const categoryPages = {
   "event-hospitality-staff": {
     seoTitle: "Event Hostess Agency in Mumbai | Hospitality Staff",

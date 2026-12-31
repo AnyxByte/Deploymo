@@ -4,20 +4,31 @@ export const cityPages = [
     city: "Mumbai",
     h2: "Event staffing agency in Mumbai",
     intro:
-      "Mumbai is home base. Our office is in Andheri West and most of our staff live across the western suburbs and South Mumbai, so we can cover anything from a hotel launch in Juhu to a three-day expo at BKC or a marathon across the city.",
+      "Mumbai is home base. Our office is in Andheri West and our staff live across the western and eastern suburbs and South Mumbai, so we can cover anything from a hotel launch in Juhu to a three-day expo at BKC, a corporate event in Powai or a marathon across the city.",
     areas: [
       "Andheri",
       "BKC",
       "Bandra",
+      "Santacruz",
       "Juhu",
-      "Powai",
       "Lower Parel",
       "Worli",
       "Dadar",
+      "Colaba",
+      "Fort",
+      "Nariman Point",
+      "Cuffe Parade",
       "Goregaon",
       "Malad",
+      "Kandivali",
       "Borivali",
-      "Cuffe Parade",
+      "Dahisar",
+      "Powai",
+      "Vikhroli",
+      "Mulund",
+      "Ghatkopar",
+      "Kurla",
+      "Chembur",
     ],
     venues: [
       "Jio World Convention Centre, BKC",
@@ -44,15 +55,18 @@ export const cityPages = [
     city: "Navi Mumbai",
     h2: "Event staff in Navi Mumbai",
     intro:
-      "From Comic Con to cultural evenings in Vashi, Navi Mumbai events often draw large crowds that need multilingual staff and good crowd flow. We staff events across Vashi, Nerul, Belapur and Airoli from our Navi Mumbai pool.",
+      "From Comic Con to cultural evenings in Vashi, Navi Mumbai events often draw large crowds that need multilingual staff and good crowd flow. We staff events from Vashi, Nerul and Belapur to Airoli, Kharghar and Panvel from our Navi Mumbai pool.",
     areas: [
       "Vashi",
+      "Sanpada",
       "Nerul",
       "Belapur",
       "Kharghar",
+      "Kamothe",
+      "Panvel",
       "Airoli",
       "Ghansoli",
-      "Sanpada",
+      "Kopar Khairane",
     ],
     venues: [
       "CIDCO Exhibition Centre, Vashi",
@@ -73,13 +87,15 @@ export const cityPages = [
     city: "Thane",
     h2: "Event staff in Thane",
     intro:
-      "Thane's malls, housing societies and new stores make it a busy area for brand activations and store launches. We cover Thane West, Thane East and Ghodbunder Road, and extend to Dombivli for society and BTL campaigns.",
+      "Thane's malls, housing societies and new stores make it a busy area for brand activations and store launches. We cover Thane West, Thane East and Ghodbunder Road, and extend to Dombivli, Kalyan and Bhiwandi for society, BTL and warehouse campaigns.",
     areas: [
       "Thane West",
       "Thane East",
       "Ghodbunder Road",
       "Majiwada",
       "Dombivli",
+      "Kalyan",
+      "Bhiwandi",
     ],
     venues: [
       "Malls in Thane West and on Ghodbunder Road",
@@ -99,7 +115,7 @@ export const cityPages = [
 export const locationFaqs = [
   {
     q: "Which areas do you provide event staff in?",
-    a: "Mumbai, Navi Mumbai and Thane, from South Mumbai, BKC and Andheri to Vashi, Nerul, Airoli, Thane West and Dombivli. Ask us about events outside these areas.",
+    a: "Mumbai, Navi Mumbai and Thane, from Colaba, BKC and Andheri to Powai, Ghatkopar and Borivali, Vashi, Airoli and Panvel, and Thane, Dombivli and Kalyan. Ask us about events outside these areas.",
   },
   {
     q: "How quickly can you provide staff in my area?",
