@@ -18,7 +18,7 @@ export const companyLinks = [
   { label: "Our work", href: "/our-work" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
-  { label: "Work with us (staff)", href: "/careers" },
+  // { label: "Work with us (staff)", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 

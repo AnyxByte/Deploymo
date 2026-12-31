@@ -50,7 +50,7 @@ export default function Hero() {
           </h1>
 
           <p className="font-display text-[clamp(22px,2.6vw,28px)] font-semibold leading-tight text-accent-soft">
-            5 staff or 500, ready when you are.
+            Trained event staff, ready when you are.
           </p>
 
           {/* When a service page goes live, wrap its words in a <Link>, e.g.

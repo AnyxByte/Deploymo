@@ -23,21 +23,18 @@ export default function Story() {
               event staffing and promotional manpower agency
             </strong>{" "}
             with 8+ years on the ground in Mumbai. We supply temporary staff for
-            anything from a single anchor at a corporate evening to more than
-            500 promoters for a city-wide launch, for one day or a campaign that
-            runs for weeks.
+            everything from a single anchor at a corporate evening to a full
+            team of promoters for a city-wide launch, for one day or a campaign
+            that runs for weeks.
           </p>
-          <p>
-            [Founding story: who started Deploymo, in which year, and the
-            problem they saw in event staffing that made them start it.]
-          </p>
+
           <p>
             Most agencies pass a requirement down a chain of vendors. We built
             our own direct network of trained, groomed staff living across
             Mumbai, Navi Mumbai and Thane, run by a full in-house team.
-            That&apos;s what lets us deploy 500+ people in a day, guarantee
-            urgent staff in 30 minutes, and brief every team on a Google Meet
-            before they meet your customers.
+            That&apos;s what lets us staff large events at short notice, have
+            urgent staff ready within 30 minutes, and brief every team on a
+            Google Meet before they meet your customers.
           </p>
           <h3 className="mt-2 font-display text-xl font-bold text-ink">
             Who we work with
